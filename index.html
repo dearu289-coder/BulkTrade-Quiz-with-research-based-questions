@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BulkTrade Quiz - Test Your Trading Knowledge</title>
+    <style>
+        :root {
+            --bulk-primary: #00D9FF;
+            --bulk-secondary: #0A0E27;
+            --bulk-accent: #7B61FF;
+            --bulk-pink: #FF00E5;
+            --bulk-dark: #050714;
+            --bulk-light: #F8F9FA;
+            --bulk-gray: #6B7280;
+            --bulk-success: #10B981;
+            --bulk-error: #EF4444;
+            
+            --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.12);
+            --shadow-glow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background: linear-gradient(135deg, #0A0E27 0%, #050714 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(123, 97, 255, 0.1) 100%);
+            border-radius: 24px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .logo-container {
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-text {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00D9FF 0%, #7B61FF 50%, #FF00E5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .header-section h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-section p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--bulk-primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: var(--bulk-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* About Section */
+        .about-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .about-section h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--bulk-primary);
+        }
+
+        .about-section p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .feature-card {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Quiz Card */
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .progress-section {
+            margin-bottom: 32px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--bulk-primary) 0%, var(--bulk-accent) 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .question-header {
+            margin-bottom: 28px;
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: var(--bulk-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .option-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-item:hover {
+            background: rgba(0, 217, 255, 0.1);
+            border-color: rgba(0, 217, 255, 0.4);
+            transform: translateX(4px);
+        }
+
+        .option-item.selected {
+            background: rgba(0, 217, 255, 0.15);
+            border-color: var(--bulk-primary);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.2);
+        }
+
+        .option-item.correct {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--bulk-success);
+            animation: correctAnswer 0.5s ease;
+        }
+
+        .option-item.incorrect {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--bulk-error);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctAnswer {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .option-item.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 217, 255, 0.2);
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--bulk-primary);
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .explanation-box {
+            background: rgba(123, 97, 255, 0.1);
+            border: 1px solid rgba(123, 97, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .explanation-box.show {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--bulk-accent);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .explanation-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Buttons */
+        .quiz-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--bulk-primary) 0%, var(--bulk-accent) 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Results Section */
+        .results-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .results-section.hidden {
+            display: none;
+        }
+
+        .trophy-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--bulk-primary) 0%, var(--bulk-accent) 50%, var(--bulk-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .score-message {
+            font-size: 28px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .score-details {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+        }
+
+        .share-section {
+            margin: 40px 0;
+        }
+
+        .share-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .share-twitter {
+            background: #1DA1F2;
+            color: #fff;
+        }
+
+        .share-twitter:hover {
+            background: #1a8cd8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(29, 161, 242, 0.4);
+        }
+
+        .cta-section {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .cta-text {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 24px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .header-section {
+                padding: 40px 16px 32px;
+            }
+
+            .logo-text {
+                font-size: 40px;
+            }
+
+            .header-section h1 {
+                font-size: 28px;
+            }
+
+            .header-section p {
+                font-size: 16px;
+            }
+
+            .stats-row {
+                gap: 20px;
+            }
+
+            .stat-value {
+                font-size: 24px;
+            }
+
+            .quiz-card {
+                padding: 24px;
+            }
+
+            .question-text {
+                font-size: 20px;
+            }
+
+            .option-item {
+                padding: 16px;
+            }
+
+            .score-display {
+                font-size: 56px;
+            }
+
+            .quiz-actions, .cta-buttons, .share-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="logo-container">
+                <div class="logo-text">BULK</div>
+            </div>
+            <h1>Trading Knowledge Quiz</h1>
+            <p>Test your understanding of high-speed perpetual trading on Solana. Learn about BULK's revolutionary architecture!</p>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-value">20ms</span>
+                    <span class="stat-label">Matching Tick</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">5-20ms</span>
+                    <span class="stat-label">Latency</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">$8M</span>
+                    <span class="stat-label">Seed Raised</span>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="https://x.com/_bulktrade" target="_blank" class="social-btn">
+                    <span>🐦</span> @_bulktrade
+                </a>
+                <a href="https://bulk.trade" target="_blank" class="social-btn">
+                    <span>🌐</span> bulk.trade
+                </a>
+            </div>
+        </div>
+
+        <!-- About BULK Section -->
+        <div class="about-section">
+            <h2>🚀 What is BULK?</h2>
+            <p>BULK is a hyper-performant perpetual DEX built on Solana that brings CEX-level performance to decentralized trading. With its revolutionary validator-integrated architecture, BULK delivers industry-leading speed and eliminates common DeFi pain points like front-running and high gas fees.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Lightning Fast</div>
+                    <div class="feature-desc">20ms async matching with 5-20ms latency for professional trading</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">Gasless Orders</div>
+                    <div class="feature-desc">No bridging required. SPL-native deposits with zero gas fees</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-title">FIFO Matching</div>
+                    <div class="feature-desc">Deterministic First-In-First-Out eliminates front-running</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <div class="feature-title">Bulk-Tile Architecture</div>
+                    <div class="feature-desc">In-memory execution on validator nodes for peak performance</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-container" class="quiz-card">
+            <div class="progress-section">
+                <div class="progress-text">
+                    <span id="progress-current">Question 1 of 10</span>
+                    <span id="progress-score">Score: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="question-header">
+                <div class="question-number" id="question-number">Question 1</div>
+                <div class="question-text" id="question-text"></div>
+            </div>
+
+            <div class="options-list" id="options-container"></div>
+
+            <div id="explanation-container"></div>
+
+            <div class="quiz-actions">
+                <button id="next-btn" class="btn btn-primary" disabled>Next Question →</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-container" class="quiz-card results-section hidden">
+            <div class="trophy-icon">🏆</div>
+            <div class="score-display" id="final-score">0/10</div>
+            <div class="score-message" id="score-message"></div>
+            <div class="score-details" id="score-details"></div>
+
+            <div class="share-section">
+                <div class="share-title">Share Your Results!</div>
+                <div class="share-buttons">
+                    <button class="share-btn share-twitter" onclick="shareOnTwitter()">
+                        <span>🐦</span> Share on X/Twitter
+                    </button>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <div class="cta-title">Ready to Experience BULK?</div>
+                <div class="cta-text">Join the future of high-speed perpetual trading on Solana</div>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+                    <a href="https://bulk.trade" target="_blank" class="btn btn-secondary">Visit bulk.trade</a>
+                    <a href="https://x.com/_bulktrade" target="_blank" class="btn btn-secondary">Follow @_bulktrade</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "What blockchain network is BULK built on?",
+                options: [
+                    "Ethereum",
+                    "Solana",
+                    "Avalanche",
+                    "Polygon"
+                ],
+                correct: 1,
+                explanation: "BULK is built on Solana to leverage its 100ms finality and high throughput. Solana's architecture provides the perfect foundation for BULK's hyper-performant trading environment, enabling professional-grade execution speeds."
+            },
+            {
+                question: "What is BULK's async matching tick speed?",
+                options: [
+                    "100ms",
+                    "50ms",
+                    "20ms",
+                    "10ms"
+                ],
+                correct: 2,
+                explanation: "BULK achieves an async 20ms matching tick by integrating its execution layer directly into validator nodes via the Bulk-Tile architecture. This bypasses the general L1 transaction queue, enabling industry-leading performance."
+            },
+            {
+                question: "Which validator client is Bulk-agave forked from?",
+                options: [
+                    "Solana Labs validator",
+                    "Jito-agave",
+                    "Firedancer",
+                    "Frankendancer"
+                ],
+                correct: 1,
+                explanation: "Bulk-agave is strategically forked from jito-agave, the most widely used validator client on Solana. This allows validators to run BULK's trading logic without forgoing MEV revenue from Jito's blockspace auctions."
+            },
+            {
+                question: "How much did BULK raise in their seed funding round?",
+                options: [
+                    "$5 million",
+                    "$8 million",
+                    "$10 million",
+                    "$12 million"
+                ],
+                correct: 1,
+                explanation: "BULK raised $8 million in seed funding led by 6th Man Ventures and Robot Ventures, with participation from Wintermute, Mirana Ventures, Big Brain Holdings, Solana co-founder Anatoly Yakovenko, and other prominent investors."
+            },
+            {
+                question: "What is the name of BULK's high-performance matching engine?",
+                options: [
+                    "Bulk-Engine",
+                    "Bulk-Core",
+                    "Bulk-Tile",
+                    "Bulk-Match"
+                ],
+                correct: 2,
+                explanation: "Bulk-Tile is the high-performance heart of BULK's system - an in-memory execution environment running on every validator node. It contains the deterministic matching engine, risk kernels, and liquidation engine, operating at millisecond latencies."
+            },
+            {
+                question: "What type of matching does BULK use to prevent front-running?",
+                options: [
+                    "Time-weighted matching",
+                    "Price-time priority",
+                    "FIFO (First-In-First-Out)",
+                    "Pro-rata matching"
+                ],
+                correct: 2,
+                explanation: "BULK enforces deterministic First-In-First-Out (FIFO) matching using a cryptographic sort key. This completely eliminates the risk of front-running or malicious reordering within each matching tick."
+            },
+            {
+                question: "What is BULK's immediate matching latency range?",
+                options: [
+                    "50-100ms",
+                    "20-50ms",
+                    "5-20ms",
+                    "1-5ms"
+                ],
+                correct: 2,
+                explanation: "BULK achieves 5-20ms immediate matching latency by processing orders within the validator-integrated Bulk-Tile. This creates an environment built for professional high-frequency trading with best-in-class execution."
+            },
+            {
+                question: "What is BULK Net?",
+                options: [
+                    "A social network for traders",
+                    "BULK's website domain",
+                    "A custom high-speed order propagation layer",
+                    "An NFT marketplace"
+                ],
+                correct: 2,
+                explanation: "BULK Net is a custom, ultra-low-latency order propagation layer using erasure coding and UDP fan-out to achieve sub-20ms global dissemination. It functions as the exchange's nervous system, ensuring near-instant order delivery to all validators."
+            },
+            {
+                question: "How are user assets stored on BULK?",
+                options: [
+                    "In a centralized hot wallet",
+                    "Bridged to a Layer-2",
+                    "In non-custodial, user-specific PDAs on Solana",
+                    "In smart contract vaults on Ethereum"
+                ],
+                correct: 2,
+                explanation: "All user assets remain on Solana at all times, held in non-custodial, user-specific Program Derived Addresses (PDAs). No bridges or new networks - deposits and withdrawals are SPL-native, eliminating risk and fragmentation."
+            },
+            {
+                question: "What is the key advantage of BULK's validator-integrated architecture?",
+                options: [
+                    "Lower trading fees",
+                    "More liquidity options",
+                    "Bypassing the L1 transaction queue for faster execution",
+                    "Access to more trading pairs"
+                ],
+                correct: 2,
+                explanation: "By integrating the execution layer directly into validator nodes, BULK bypasses Solana's general-purpose L1 transaction queue. This specialized architecture delivers CEX-level performance while maintaining full decentralization and transparency."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+        let hasAnswered = false;
+
+        const questionNumberEl = document.getElementById('question-number');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const explanationContainerEl = document.getElementById('explanation-container');
+        const nextBtnEl = document.getElementById('next-btn');
+        const progressCurrentEl = document.getElementById('progress-current');
+        const progressScoreEl = document.getElementById('progress-score');
+        const progressFillEl = document.getElementById('progress-fill');
+
+        function loadQuestion() {
+            const data = quizData[currentQuestion];
+            hasAnswered = false;
+            selectedOption = null;
+
+            questionNumberEl.textContent = `Question ${currentQuestion + 1}`;
+            questionTextEl.textContent = data.question;
+            progressCurrentEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+            progressScoreEl.textContent = `Score: ${score}`;
+
+            const progressPercent = ((currentQuestion + 1) / quizData.length) * 100;
+            progressFillEl.style.width = progressPercent + '%';
+
+            optionsContainerEl.innerHTML = '';
+            explanationContainerEl.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            data.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option-item';
+                optionDiv.innerHTML = `
+                    <div class="option-label">
+                        <div class="option-letter">${letters[index]}</div>
+                        <div class="option-text">${option}</div>
+                    </div>
+                `;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsContainerEl.appendChild(optionDiv);
+            });
+
+            nextBtnEl.disabled = true;
+        }
+
+        function selectOption(index, element) {
+            if (hasAnswered) return;
+
+            const allOptions = document.querySelectorAll('.option-item');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedOption = index;
+            nextBtnEl.disabled = false;
+        }
+
+        function checkAnswer() {
+            if (selectedOption === null || hasAnswered) return;
+
+            hasAnswered = true;
+            const data = quizData[currentQuestion];
+            const allOptions = document.querySelectorAll('.option-item');
+
+            allOptions.forEach((opt, idx) => {
+                opt.classList.add('disabled');
+                if (idx === data.correct) {
+                    opt.classList.add('correct');
+                }
+                if (idx === selectedOption && selectedOption !== data.correct) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            if (selectedOption === data.correct) {
+                score++;
+                progressScoreEl.textContent = `Score: ${score}`;
+            }
+
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = 'explanation-box show';
+            explanationDiv.innerHTML = `
+                <div class="explanation-title">${selectedOption === data.correct ? '✅ Correct!' : '❌ Incorrect'}</div>
+                <div class="explanation-text">${data.explanation}</div>
+            `;
+            explanationContainerEl.appendChild(explanationDiv);
+        }
+
+        function nextQuestion() {
+            if (!hasAnswered) {
+                checkAnswer();
+                nextBtnEl.textContent = currentQuestion === quizData.length - 1 ? 'View Results →' : 'Next Question →';
+                return;
+            }
+
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+                nextBtnEl.textContent = 'Next Question →';
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('results-container').classList.remove('hidden');
+
+            const percentage = (score / quizData.length) * 100;
+            document.getElementById('final-score').textContent = `${score}/${quizData.length}`;
+
+            let message = '';
+            let details = '';
+
+            if (percentage === 100) {
+                message = '🎉 Perfect Score! You\'re a BULK Expert!';
+                details = 'Outstanding! You have mastery-level knowledge of BULK\'s architecture and features.';
+            } else if (percentage >= 80) {
+                message = '🚀 Excellent! You know your perps!';
+                details = 'Great job! You have a solid understanding of high-speed perpetual trading.';
+            } else if (percentage >= 60) {
+                message = '💎 Good Work! Keep Learning!';
+                details = 'You\'re on the right track. Explore BULK\'s docs to deepen your knowledge.';
+            } else if (percentage >= 40) {
+                message = '📈 Not Bad! Room to Improve!';
+                details = 'You\'ve got the basics. Dive deeper into BULK\'s revolutionary technology.';
+            } else {
+                message = '📚 Keep Exploring!';
+                details = 'Trading technology is complex. Visit bulk.trade to learn more about the future of DEX trading.';
+            }
+
+            document.getElementById('score-message').textContent = message;
+            document.getElementById('score-details').textContent = details;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function shareOnTwitter() {
+            const percentage = Math.round((score / quizData.length) * 100);
+            const text = `I just scored ${score}/${quizData.length} (${percentage}%) on the BulkTrade Knowledge Quiz! 🚀\n\nTest your understanding of high-speed perpetual trading on Solana!\n\n@_bulktrade #BulkTrade #Solana #DeFi`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'width=550,height=420');
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedOption = null;
+            hasAnswered = false;
+
+            document.getElementById('results-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            
+            nextBtnEl.textContent = 'Next Question →';
+            loadQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        nextBtnEl.onclick = nextQuestion;
+
+        loadQuestion();
+    </script>
+</body>
+</html>
